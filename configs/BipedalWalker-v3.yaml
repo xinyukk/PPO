@@ -1,0 +1,62 @@
+#============================================================
+# BipedalWalker-v3 配置文件 - 连续动作空间环境
+env_name: "BipedalWalker-v3"
+brief_name: "BW-v3"
+seed: 42
+dvc: "cpu"
+
+# 训练控制参数
+Max_train_steps: 1000000
+T_horizon: 2048
+eval_interval: 5000
+detailed_eval_interval: 20000
+save_interval: 100000
+
+# PPO算法参数
+lr: 0.0003
+critic_lr: 0.0003
+gamma: 0.99
+gae_lambda: 0.95
+clip_range: 0.2
+K_epochs: 7
+net_width: 64
+batch_size: 64
+
+# [CleanRL改进] 学习率衰减和KL早停参数
+anneal_lr: false  # 是否启用学习率线性衰减（推荐true）
+target_kl: 0.03  # KL散度阈值，超过则提前停止策略更新（推荐0.01-0.05）
+
+# [rsl_rl改进] 自适应学习率参数
+adaptive_lr: true  # 是否启用自适应学习率（根据KL散度动态调整）
+desired_kl: 0.01  # 目标KL散度，用于自适应学习率调整（推荐0.005-0.02）
+
+# 探索参数
+entropy_coef: 0.0
+entropy_coef_decay: 1.0
+l2_reg: 0.0
+
+# 训练日志和渲染
+# write: true
+# render: false
+# Loadmodel: false
+# ModelIdex: "1000000"
+
+# 评估日志和渲染
+write: false
+render: true
+Loadmodel: true
+ModelIdex: "700000"
+
+
+# 日志系统配置
+use_wandb: true
+use_tensorboard: true
+wandb_project: "PPO-Training"
+wandb_entity: null  # 可选：指定你的 wandb 用户名或团队名
+
+# 归一化配置
+normalize_obs: false  # 是否归一化观测值（推荐连续动作环境开启）
+normalize_rewards: false  # 是否归一化奖励
+
+# END OF FILE
+

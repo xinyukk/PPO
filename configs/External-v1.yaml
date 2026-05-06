@@ -1,0 +1,51 @@
+#============================================================
+# External-v1 配置文件 - 外部环境
+env_name: "External-v1"
+brief_name: "External"
+seed: 42
+dvc: "cpu"  # 可选 "cuda"
+
+# 训练控制参数
+Max_train_steps: 100000
+T_horizon: 2048  # rollout长度
+eval_interval: 5000
+detailed_eval_interval: 20000
+save_interval: 50000
+
+# PPO算法参数
+lr: 0.0003  # 学习率
+critic_lr: 0.0003  # Critic 学习率
+gamma: 0.99
+gae_lambda: 0.95
+clip_range: 0.2
+K_epochs: 10
+net_width: 64  # 网络宽度
+batch_size: 64
+
+# [CleanRL改进] 学习率衰减和KL早停参数
+anneal_lr: true  # 是否启用学习率线性衰减（推荐true）
+target_kl: 0.03  # KL散度阈值，超过则提前停止策略更新（推荐0.01-0.05）
+
+# 探索参数
+entropy_coef: 0.0  # 熵系数
+entropy_coef_decay: 1.0  # 不衰减
+l2_reg: 0.0
+
+# 日志和渲染
+write: true
+render: false
+Loadmodel: false
+ModelIdex: "best"
+
+# 日志系统配置
+use_wandb: true
+use_tensorboard: true
+wandb_project: "PPO-Training"
+wandb_entity: null  # 可选：指定你的 wandb 用户名或团队名
+
+# 归一化配置
+normalize_obs: false  # 外部环境通常已经预处理过
+normalize_rewards: false
+
+# END OF FILE
+

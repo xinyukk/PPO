@@ -1,0 +1,56 @@
+#============================================================
+# TestSocket-v0 配置文件
+# 测试环境（不需要外部服务器）
+env_name: "TestSocket-v0"
+brief_name: "TestSocket"
+seed: 42
+dvc: "cpu"  # 可选 "cuda"
+
+# 环境参数（自动从环境获取，这里仅作记录）
+state_dim: 4
+action_dim: 2
+
+# 训练控制参数
+Max_train_steps: 10000  # 测试用
+T_horizon: 2048
+eval_interval: 2000
+detailed_eval_interval: 5000
+save_interval: 5000
+
+# PPO算法参数
+lr: 0.0003
+critic_lr: 0.0003
+gamma: 0.99
+gae_lambda: 0.95
+clip_range: 0.2
+K_epochs: 10
+net_width: 64
+batch_size: 64
+
+# [CleanRL改进] 学习率衰减和KL早停参数
+anneal_lr: true  # 是否启用学习率线性衰减（推荐true）
+target_kl: 0.03  # KL散度阈值，超过则提前停止策略更新（推荐0.01-0.05）
+
+# 探索参数
+entropy_coef: 0.01
+entropy_coef_decay: 0.995
+l2_reg: 0.0
+
+# 日志和渲染
+write: true
+render: false
+Loadmodel: false
+ModelIdex: "best"
+
+# 日志系统配置
+use_wandb: false  # 测试时关闭
+use_tensorboard: true
+wandb_project: "PPO-Training"
+wandb_entity: null
+
+# 归一化配置
+normalize_obs: true
+normalize_rewards: true
+
+# END OF FILE
+
